@@ -1,0 +1,197 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thiago ❤️ Julia</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(180deg, #ff9a9e, #fad0c4);
+  color: #fff;
+  text-align: center;
+}
+
+/* TELA DE SENHA */
+#senhaTela {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+#senhaTela input {
+  padding: 14px;
+  font-size: 18px;
+  border-radius: 10px;
+  border: none;
+  text-align: center;
+}
+
+#senhaTela button {
+  margin-top: 15px;
+  padding: 12px 30px;
+  font-size: 18px;
+  border: none;
+  border-radius: 25px;
+  background: #fff;
+  color: #ff5f7e;
+}
+
+#site {
+  display: none;
+  padding: 20px;
+}
+
+/* SITE */
+h1 { font-size: 2.3em; }
+
+button {
+  margin-top: 20px;
+  padding: 15px 30px;
+  font-size: 18px;
+  border: none;
+  border-radius: 30px;
+  background: #fff;
+  color: #ff5f7e;
+}
+
+.destaque img {
+  width: 100%;
+  max-width: 320px;
+  border-radius: 20px;
+  margin-top: 20px;
+}
+
+.frase {
+  margin-top: 10px;
+  font-size: 1.2em;
+}
+
+.contador {
+  margin-top: 20px;
+  padding: 15px;
+  background: rgba(255,255,255,0.25);
+  border-radius: 15px;
+  display: inline-block;
+}
+
+.video {
+  display: none;
+  margin-top: 30px;
+}
+
+iframe {
+  width: 100%;
+  max-width: 360px;
+  height: 215px;
+  border-radius: 15px;
+  border: none;
+}
+
+.fotos {
+  margin-top: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: center;
+}
+
+.fotos img {
+  width: 100%;
+  max-width: 320px;
+  border-radius: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- SENHA -->
+<div id="senhaTela">
+  <h2>🔒 Área protegida</h2>
+  <p>Digite a senha do amor ❤️</p>
+  <input type="password" id="senha" placeholder="Senha">
+  <button onclick="verificarSenha()">Entrar</button>
+  <p id="erro"></p>
+</div>
+
+<!-- SITE -->
+<div id="site">
+
+<h1>Thiago ❤️ Julia</h1>
+<p>Desde 30 de dezembro de 2025</p>
+
+<div class="destaque">
+  <img src="foto2.jpg">
+  <div class="frase">Você é meu lugar favorito no mundo ❤️</div>
+</div>
+
+<button onclick="mostrarVideo()">▶️ Escutar nossa música</button>
+
+<div class="contador" id="contador"></div>
+
+<div class="video" id="video">
+  <iframe 
+    src="https://www.youtube.com/embed/450p7goxZqg?controls=1"
+    allow="encrypted-media"
+    allowfullscreen>
+  </iframe>
+</div>
+
+<h2>Nossos momentos</h2>
+
+<div class="fotos">
+  <img src="foto1.jpg">
+  <img src="foto2.jpg">
+</div>
+
+<footer style="margin-top:30px;opacity:0.8;">
+Feito com ❤️ por Thiago
+</footer>
+
+</div>
+
+<script>
+function verificarSenha() {
+  const digitada = document.getElementById("senha").value.toLowerCase().trim();
+  const correta = "thiagoejulia";
+
+  if (digitada === correta) {
+    document.getElementById("senhaTela").style.display = "none";
+    document.getElementById("site").style.display = "block";
+  } else {
+    document.getElementById("erro").innerText = "Senha incorreta ❤️";
+  }
+}
+
+/* CONTADOR */
+const inicio = new Date("2025-12-30T00:00:00");
+
+function atualizar() {
+  const agora = new Date();
+  const d = agora - inicio;
+
+  const dias = Math.floor(d / (1000*60*60*24));
+  const horas = Math.floor((d / (1000*60*60)) % 24);
+  const minutos = Math.floor((d / (1000*60)) % 60);
+  const segundos = Math.floor((d / 1000) % 60);
+
+  document.getElementById("contador").innerText =
+    `${dias} dias, ${horas}h ${minutos}m ${segundos}s ❤️`;
+}
+
+setInterval(atualizar, 1000);
+atualizar();
+
+function mostrarVideo() {
+  document.getElementById("video").style.display = "block";
+}
+</script>
+
+</body>
+</html>
